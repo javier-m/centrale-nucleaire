@@ -2,9 +2,34 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Project Status
+## Commands
 
-This project is at the planning stage — no code exists yet. The sections below define what is being built. Once a tech stack is chosen and code exists, update this file with build/run/test commands and architecture notes.
+- `npm run dev` — start the dev server
+- `npm test` — run all tests once (`npm run test:watch` for watch mode)
+- `npx vitest run src/App.test.tsx` — run a single test file
+- `npm run build` — type-check (strict) + production build; must pass before committing
+- `npm run lint` — ESLint
+
+## Development Workflow — red/green TDD
+
+This project is built test-first. For every behavior change:
+
+1. **Red** — write the test, run it, confirm it fails for the right reason
+2. **Green** — write the minimal implementation to pass
+3. **Refactor** — clean up with tests staying green; commit at green states
+
+All behavior lives in pure logic modules (`src/logic/`) or testable component contracts; SVG visuals are a thin rendering layer. CSS animation aesthetics are not unit-tested (verified in browser), but their triggers/state are (e.g., "turbine has class `en-marche` when power > 0").
+
+## Architecture
+
+- **Stack**: Vite + React + TypeScript; Vitest + React Testing Library (jsdom) for tests; inline SVG + CSS animations for all diagrams — no animation/game/router libraries.
+- `src/App.tsx` — top-level `screen` state acts as the router between the 5 screens
+- `src/logic/` — pure, fully unit-tested modules: `reacteur.ts` (simulation physics), `fission.ts` (chain-reaction stepper), `quiz.ts` (scoring)
+- `src/screens/` — Accueil, Atome, Centrale, Pilotage, Quiz
+- `src/components/` — SVG diagram components (PlantDiagram, FissionAnimation, ControlRods)
+- `src/data/textes.ts` — ALL user-facing French text lives here (single place to review CM1-level vocabulary); `src/data/quiz.ts` — quiz questions
+- Tests are colocated: `src/**/*.test.ts(x)`
+- All interactions use pointer events (mouse + touch); no hover-only affordances
 
 ## Objective
 
@@ -46,7 +71,8 @@ By the end, the child should be able to explain:
 ### Design and accessibility
 
 - Colorful, cartoon-like illustrations appropriate for children
-- Usable by a child alone: minimal text per screen, large buttons and drag targets, works on a family computer or tablet
+- Usable by a child alone: minimal text per screen, large buttons and drag targets
+- Works in the browser on a laptop, a smartphone, and a tablet: responsive layout at all three sizes, every interaction usable with both mouse and touch (use pointer events, no hover-only affordances)
 
 ## Success Criteria
 
