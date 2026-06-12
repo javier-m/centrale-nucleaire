@@ -125,5 +125,16 @@ export const textes = {
   },
   quiz: {
     titre: 'Le grand quiz',
+    presque: 'Presque ! La bonne réponse était :',
+    boutonSuivant: 'Question suivante',
+    boutonVoirScore: 'Voir mon score',
+    boutonRejouer: 'Rejoue !',
+    scoreTitre: 'Ton score',
+    bonnesReponses: 'bonnes réponses sur',
+    encouragements: {
+      3: 'Tu es un champion de la centrale !',
+      2: 'Super ! Tu connais déjà plein de choses !',
+      1: 'Bien joué ! Rejoue pour devenir incollable !',
+    } as Record<1 | 2 | 3, string>,
   },
 }

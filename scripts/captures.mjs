@@ -34,6 +34,11 @@ await page
 await page.waitForTimeout(4000)
 await page.screenshot({ path: `${dossier}/pilotage-en-chauffe.png` })
 
+await page.getByRole('button', { name: "Retour à l'accueil" }).click()
+await page.getByRole('button', { name: 'Le grand quiz' }).click()
+await page.getByRole('button', { name: 'Le noyau devient tout bleu' }).click()
+await page.screenshot({ path: `${dossier}/quiz-presque.png` })
+
 const phone = await browser.newPage({ viewport: { width: 375, height: 720 } })
 await phone.goto(base)
 await phone.screenshot({ path: `${dossier}/accueil-phone.png` })
