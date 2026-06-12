@@ -111,6 +111,17 @@ export const textes = {
   },
   pilotage: {
     titre: 'Pilote le réacteur',
+    consigne:
+      'Fais sortir doucement les barres de contrôle pour chauffer le réacteur et allumer les 10 maisons du village… sans entrer dans la zone rouge !',
+    labelBarres: 'Barres de contrôle sorties',
+    labelPuissance: 'Puissance',
+    labelTemperature: 'Température',
+    labelMaisons: 'Maisons allumées',
+    boutonScram: "Arrêt d'urgence",
+    messageScram:
+      "Toutes les barres sont retombées d'un coup : le réacteur s'est mis en sécurité tout seul. Tu peux le redémarrer !",
+    messageSurchauffe: 'Trop chaud ! Redescends vite les barres de contrôle !',
+    messageBravo: 'Bravo ! Tu allumes les 10 maisons du village !',
   },
   quiz: {
     titre: 'Le grand quiz',

@@ -424,3 +424,145 @@ h1 {
     opacity: 0;
   }
 }
+
+/* ---- Écran pilotage : salle de commande ---- */
+
+.salle-commande {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  align-items: start;
+  max-width: 860px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+@media (min-width: 760px) {
+  .salle-commande {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}
+
+.coeur-reacteur {
+  max-width: 360px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #e9f2fb 0%, #dff4fd 100%);
+}
+
+.pupitre {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  background: var(--blanc);
+  border: 4px solid var(--orange-corail);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+}
+
+.commande-barres {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.commande-titre,
+.jauge-titre {
+  font-weight: bold;
+  font-size: 1.05rem;
+}
+
+.commande-barres input[type='range'] {
+  width: 100%;
+  height: 48px;
+  accent-color: var(--orange-corail);
+  touch-action: pan-x;
+  cursor: pointer;
+}
+
+.jauge {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.jauge-fond {
+  position: relative;
+  height: 26px;
+  background: #e9eef4;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.jauge-barre {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.2s linear;
+}
+
+.jauge-puissance {
+  background: linear-gradient(90deg, var(--vert-prairie), var(--jaune-soleil));
+}
+
+.jauge-temp {
+  background: linear-gradient(90deg, #4aa3ff, #ff8c5a, #e53935);
+}
+
+.zone-rouge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(229, 57, 53, 0.35),
+    rgba(229, 57, 53, 0.35) 8px,
+    rgba(229, 57, 53, 0.15) 8px,
+    rgba(229, 57, 53, 0.15) 16px
+  );
+}
+
+.village {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  font-size: 1.9rem;
+}
+
+.maison {
+  filter: grayscale(1) brightness(0.7);
+  transition: filter 0.3s;
+}
+
+.maison.allumee {
+  filter: none;
+  text-shadow: 0 0 14px var(--jaune-soleil);
+}
+
+.bouton-scram {
+  background: #e53935;
+  color: var(--blanc);
+  font-size: 1.2rem;
+  align-self: flex-start;
+}
+
+.message {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-weight: bold;
+}
+
+.message-scram {
+  background: #e3f2fd;
+}
+
+.message-alerte {
+  background: #ffebee;
+  color: #b71c1c;
+}
+
+.message-bravo {
+  background: #e8f5e9;
+  color: #1b5e20;
+}

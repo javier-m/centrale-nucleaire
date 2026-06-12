@@ -26,6 +26,14 @@ await page.getByRole('button', { name: 'Lance le neutron !' }).click()
 await page.waitForTimeout(2300)
 await page.screenshot({ path: `${dossier}/atome-reaction.png` })
 
+await page.getByRole('button', { name: "Retour à l'accueil" }).click()
+await page.getByRole('button', { name: 'Pilote le réacteur' }).click()
+await page
+  .getByRole('slider', { name: 'Barres de contrôle sorties' })
+  .fill('75')
+await page.waitForTimeout(4000)
+await page.screenshot({ path: `${dossier}/pilotage-en-chauffe.png` })
+
 const phone = await browser.newPage({ viewport: { width: 375, height: 720 } })
 await phone.goto(base)
 await phone.screenshot({ path: `${dossier}/accueil-phone.png` })
