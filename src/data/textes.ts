@@ -1,6 +1,15 @@
 // Tout le texte visible par l'enfant vit ici, pour relire facilement
 // le vocabulaire (niveau CM1) en un seul endroit.
 
+export type PartieId =
+  | 'reacteur'
+  | 'generateurVapeur'
+  | 'turbine'
+  | 'alternateur'
+  | 'tourRefroidissement'
+
+export type EtapeChemin = { partie: PartieId; texte: string }
+
 export const textes = {
   app: {
     titre: 'Ma Centrale Nucléaire',
@@ -19,6 +28,73 @@ export const textes = {
   },
   centrale: {
     titre: 'Visite la centrale',
+    consigne: 'Touche une partie de la centrale pour découvrir son secret !',
+    funFactTitre: 'Le savais-tu ?',
+    boutonChemin: "Suis le chemin de l'énergie !",
+    boutonSuite: 'Et après ?',
+    boutonFermer: "J'ai compris !",
+    cheminTermine:
+      "Bravo ! Tu connais maintenant tout le chemin de l'énergie, de l'atome jusqu'à la maison !",
+    parties: {
+      reacteur: {
+        nom: 'Le réacteur',
+        explication:
+          "C'est le cœur de la centrale : des atomes s'y cassent en deux et fabriquent énormément de chaleur.",
+        funFact:
+          'Les barres de contrôle sont comme des freins : on les descend pour calmer le réacteur, on les remonte pour le réveiller.',
+      },
+      generateurVapeur: {
+        nom: 'Le générateur de vapeur',
+        explication:
+          "L'eau très chaude du réacteur fait bouillir une autre eau, qui se transforme en vapeur.",
+        funFact:
+          'Les deux eaux ne se mélangent jamais : ce sont deux circuits bien séparés, comme deux tuyaux de train fantôme !',
+      },
+      turbine: {
+        nom: 'La turbine',
+        explication:
+          'La vapeur souffle très fort sur les pales de la turbine et la fait tourner, comme le vent fait tourner un moulin.',
+        funFact:
+          "Elle tourne 1 500 fois par minute : bien plus vite que les roues d'un vélo en pleine descente !",
+      },
+      alternateur: {
+        nom: "L'alternateur",
+        explication:
+          "Entraîné par la turbine, il transforme le mouvement en électricité, comme une dynamo de vélo géante.",
+        funFact:
+          "Une seule centrale peut allumer les lumières de plus d'un million de maisons.",
+      },
+      tourRefroidissement: {
+        nom: 'La tour de refroidissement',
+        explication:
+          "Elle refroidit l'eau devenue tiède. Le grand panache blanc qui s'en échappe, c'est de la vapeur d'eau, pas de la fumée !",
+        funFact:
+          "Ce nuage est fait de milliards de minuscules gouttes d'eau, comme la buée au-dessus d'une casserole.",
+      },
+    },
+    chemin: [ // étapes dans l'ordre du voyage de l'énergie
+
+      {
+        partie: 'reacteur',
+        texte: '1. Dans le réacteur, les atomes se cassent et fabriquent de la chaleur.',
+      },
+      {
+        partie: 'generateurVapeur',
+        texte: "2. La chaleur fait bouillir de l'eau, qui devient de la vapeur.",
+      },
+      {
+        partie: 'turbine',
+        texte: '3. La vapeur fait tourner la turbine à toute vitesse.',
+      },
+      {
+        partie: 'alternateur',
+        texte: "4. L'alternateur transforme ce mouvement en électricité.",
+      },
+      {
+        partie: 'tourRefroidissement',
+        texte: "5. L'eau est refroidie dans la grande tour, et le voyage recommence !",
+      },
+    ] as EtapeChemin[],
   },
   atome: {
     titre: "C'est quoi un atome ?",
