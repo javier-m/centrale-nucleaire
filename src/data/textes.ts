@@ -98,6 +98,16 @@ export const textes = {
   },
   atome: {
     titre: "C'est quoi un atome ?",
+    intro:
+      "Tout autour de toi, chaque chose est faite de briques minuscules : les atomes. Au centre de chaque atome se cache un noyau, comme un petit tas de billes bien serrées.",
+    fission:
+      "Quand un neutron fonce sur un gros noyau d'uranium, le noyau se casse en deux ! En se cassant, il libère de la chaleur et envoie de nouveaux neutrons, qui cassent les noyaux voisins : c'est la réaction en chaîne.",
+    boutonLancer: 'Lance le neutron !',
+    boutonRejouer: 'Rejouer',
+    boutonRalenti: 'Ralenti',
+    compteur: 'Noyaux cassés :',
+    bravoFini:
+      "Et voilà : toute cette chaleur va servir à fabriquer de l'électricité !",
   },
   pilotage: {
     titre: 'Pilote le réacteur',

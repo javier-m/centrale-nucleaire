@@ -19,6 +19,13 @@ await page.getByRole('button', { name: 'Le réacteur' }).click()
 await page.waitForTimeout(900)
 await page.screenshot({ path: `${dossier}/centrale-zoom-reacteur.png` })
 
+await page.getByRole('button', { name: "J'ai compris !" }).click()
+await page.getByRole('button', { name: "Retour à l'accueil" }).click()
+await page.getByRole('button', { name: "C'est quoi un atome ?" }).click()
+await page.getByRole('button', { name: 'Lance le neutron !' }).click()
+await page.waitForTimeout(2300)
+await page.screenshot({ path: `${dossier}/atome-reaction.png` })
+
 const phone = await browser.newPage({ viewport: { width: 375, height: 720 } })
 await phone.goto(base)
 await phone.screenshot({ path: `${dossier}/accueil-phone.png` })

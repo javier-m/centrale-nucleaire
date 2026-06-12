@@ -330,3 +330,97 @@ h1 {
   font-weight: bold;
   fill: var(--bleu-nuit);
 }
+
+/* ---- Écran atome : réaction en chaîne ---- */
+
+.cartes-texte {
+  display: grid;
+  gap: 12px;
+  max-width: 760px;
+  margin: 0 auto 16px;
+}
+
+@media (min-width: 760px) {
+  .cartes-texte {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.carte-texte {
+  margin: 0;
+  padding: 14px 18px;
+  background: var(--blanc);
+  border: 3px solid var(--violet-doux);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  font-size: 1.05rem;
+  line-height: 1.45;
+}
+
+.zone-fission {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.fission {
+  max-width: 620px;
+  background: linear-gradient(180deg, #f3eefe 0%, #e9f6ff 100%);
+}
+
+.compteur {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.barre-boutons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.bouton-secondaire {
+  background: var(--blanc);
+  border: 3px solid var(--bleu-nuit);
+}
+
+.bouton-secondaire[aria-pressed='true'] {
+  background: var(--violet-doux);
+  color: var(--blanc);
+  border-color: var(--violet-doux);
+}
+
+.neutron-vol {
+  animation-name: voler;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes voler {
+  from {
+    transform: translate(var(--x0), var(--y0));
+  }
+  to {
+    transform: translate(var(--x1), var(--y1));
+  }
+}
+
+.eclat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eclater 0.8s ease-out forwards;
+}
+
+@keyframes eclater {
+  from {
+    transform: scale(0.4);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
