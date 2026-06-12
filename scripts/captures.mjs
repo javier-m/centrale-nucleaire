@@ -46,4 +46,20 @@ await phone.getByRole('button', { name: 'Visite la centrale' }).click()
 await phone.waitForTimeout(600)
 await phone.screenshot({ path: `${dossier}/centrale-phone.png`, fullPage: true })
 
+await phone.getByRole('button', { name: "Retour à l'accueil" }).click()
+await phone.getByRole('button', { name: 'Pilote le réacteur' }).click()
+await phone.screenshot({ path: `${dossier}/pilotage-phone.png`, fullPage: true })
+
+await phone.getByRole('button', { name: "Retour à l'accueil" }).click()
+await phone.getByRole('button', { name: 'Le grand quiz' }).click()
+await phone.screenshot({ path: `${dossier}/quiz-phone.png`, fullPage: true })
+
+// Vue tablette
+const tablette = await browser.newPage({ viewport: { width: 768, height: 1024 } })
+await tablette.goto(base)
+await tablette.screenshot({ path: `${dossier}/accueil-tablette.png` })
+await tablette.getByRole('button', { name: 'Visite la centrale' }).click()
+await tablette.waitForTimeout(600)
+await tablette.screenshot({ path: `${dossier}/centrale-tablette.png` })
+
 await browser.close()

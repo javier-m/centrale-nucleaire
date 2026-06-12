@@ -41,7 +41,7 @@ describe('avancer', () => {
   })
 
   test('barres complètement sorties : ça chauffe jusqu’à la surchauffe', () => {
-    let etat = regler(etatInitial(), 0)
+    const etat = regler(etatInitial(), 0)
 
     const apres20 = avancerN(etat, 20)
     expect(apres20.temperature).toBeGreaterThan(etat.temperature)

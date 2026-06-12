@@ -9,6 +9,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npx vitest run src/App.test.tsx` — run a single test file
 - `npm run build` — type-check (strict) + production build; must pass before committing
 - `npm run lint` — ESLint
+- Visual check: `npm run dev -- --port 5180 &`, then `node scripts/captures.mjs <dossier>` (Playwright) screenshots the main screens at laptop and phone sizes
 
 ## Development Workflow — red/green TDD
 
@@ -18,7 +19,11 @@ This project is built test-first. For every behavior change:
 2. **Green** — write the minimal implementation to pass
 3. **Refactor** — clean up with tests staying green; commit at green states
 
-All behavior lives in pure logic modules (`src/logic/`) or testable component contracts; SVG visuals are a thin rendering layer. CSS animation aesthetics are not unit-tested (verified in browser), but their triggers/state are (e.g., "turbine has class `en-marche` when power > 0").
+All behavior lives in pure logic modules (`src/logic/`) or testable component contracts; SVG visuals are a thin rendering layer. CSS animation aesthetics are not unit-tested (verified in browser via `scripts/captures.mjs`), but their triggers/state are.
+
+Gotchas learned the hard way:
+- In fake-timer tests, use `fireEvent` + `act(() => vi.advanceTimersByTime(...))` — `userEvent` deadlocks against the mocked clock, even with `delay: null`.
+- In zsh, `npm test 2>&1 | grep ...` reports grep's exit code; use `${pipestatus[1]}` (or run `npm test` bare) before committing, or a red suite can slip through.
 
 ## Architecture
 

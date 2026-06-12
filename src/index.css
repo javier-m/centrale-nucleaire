@@ -671,3 +671,11 @@ h1 {
   font-size: 3rem;
   letter-spacing: 8px;
 }
+
+/* ---- Accueil : mini-centrale décorative ---- */
+
+.hero-centrale {
+  width: min(360px, 70vw);
+  margin: 8px auto 0;
+  display: block;
+}
